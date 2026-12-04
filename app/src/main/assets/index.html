@@ -1,0 +1,250 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VALL AUTO APP</title>
+<style>
+:root{--bg:#0b1220;--card:#121b2e;--line:#1f2b45;--tx:#e8eefc;--mu:#8fa3c7;--ac:#3b9cff;--ac2:#22d3ee;--ok:#34d399;--no:#ef4466;--in:#0d1628}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,Roboto,sans-serif;padding:14px 14px 84px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 14px}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;font-weight:800;color:#04101f}
+.brand b{display:block;font-size:16px;letter-spacing:.5px}.brand span{font-size:11px;color:var(--mu)}
+.pill{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:12px;font-weight:600;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mu);flex:none}.pill.on .dot{background:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.t{font-size:13px;font-weight:700;letter-spacing:.4px}.m{color:var(--mu);font-size:12px}
+.tag{padding:3px 10px;border-radius:99px;background:#0f2a4d;color:#7cc4ff;font-size:11px;font-weight:600;white-space:nowrap}
+.btn{border:0;border-radius:12px;padding:13px;color:#fff;font-weight:700;font-size:13px;background:#1a2a48;width:100%;min-height:44px}
+.btn:active{opacity:.8}
+.go{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#04101f}.stop{background:var(--no)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lbl{display:flex;flex-direction:column;justify-content:space-between;gap:4px;font-size:11px;line-height:1.3;color:var(--mu);margin-top:10px}
+.lbl .in{margin-top:0;height:46px}.grid2>.lbl{margin-top:0}details .grid2{margin-top:6px}
+.in{width:100%;background:var(--in);border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--tx);font-size:15px;margin-top:4px;outline:0}
+.in:focus{border-color:var(--ac)}
+.seg{border:1px solid var(--line);background:var(--in);color:var(--mu);border-radius:10px;padding:10px 4px;font-size:12px;font-weight:700;min-height:42px}
+.seg.on{background:#0f2a4d;border-color:var(--ac);color:#fff}
+.list{max-height:260px;overflow:auto;background:var(--in);border:1px solid var(--line);border-radius:12px;margin-top:8px}
+.it{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);contain:content}
+.it:last-child{border:0}.it input{width:20px;height:20px;flex:none;accent-color:var(--ac)}
+.it b{display:block;font-size:13px;font-weight:600}.it small{display:block;color:var(--mu);font-size:11px;word-break:break-all}
+details{margin-top:10px}summary{cursor:pointer;color:var(--mu);font-size:12px;font-weight:600;padding:6px 0}
+.note{margin-top:10px;padding:10px;border-radius:10px;background:var(--in);border:1px solid var(--line);color:var(--mu);font-size:12px}
+.log{white-space:pre-wrap;font:12px/1.7 ui-monospace,Menlo,monospace;color:#9ecaff;background:var(--in);border-radius:10px;padding:12px;max-height:60vh;overflow:auto}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0e1626;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.nav button{flex:1;border:0;background:none;color:var(--mu);font-size:11px;padding:6px 0;min-height:44px}
+.nav button.on{color:var(--ac2);font-weight:700}
+.logo{width:34px;height:34px;border-radius:10px;object-fit:cover;flex:none}
+.hero{text-align:center}.hero img{width:100%;max-width:280px;border-radius:18px;border:1px solid var(--line)}
+.hero h2{margin-top:10px;font-size:18px;letter-spacing:.6px}
+.slogan{color:#ff5468;font-weight:700;font-size:12px;font-style:italic;margin-top:2px}
+.link{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--in);color:var(--tx);text-align:left}
+.link:active{opacity:.8}.link i{font-style:normal;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:800;flex:none}
+.link b{display:block;font-size:13px}.link small{color:var(--mu);font-size:12px}
+.tk i{background:#000;color:#25f4ee;text-shadow:1px 1px #fe2c55}.wa i{background:#25d366;color:#04200f}
+.page{display:none}.page.on{display:block}
+</style></head><body>
+
+<div class="top">
+  <div class="brand"><img class="logo" src="logo.png" alt="VALL STORE"><div><b>VALL AUTO APP</b><span>by VALL STORE</span></div></div>
+  <div class="pill" id="pill"><i class="dot"></i><span id="status">BERHENTI</span></div>
+</div>
+
+<section id="home" class="page on">
+  <input id="px" type="hidden" value="0"><input id="py" type="hidden" value="0">
+
+  <div class="card">
+    <div class="grid2"><button class="btn go" onclick="start()">▶ MULAI</button><button class="btn stop" onclick="stop()">■ HENTIKAN</button></div>
+    <div class="note" id="access">Memeriksa Accessibility...</div>
+  </div>
+
+  <div class="card">
+    <div class="hd"><div class="t">PILIH APLIKASI</div><span class="tag" id="selCount">0 DIPILIH</span></div>
+    <input id="filter" class="in" type="text" placeholder="Cari nama / paket, mis. mlbb.advance" style="margin:0">
+    <div class="list" id="appList"><div class="it m">Memuat daftar aplikasi...</div></div>
+    <div class="grid3" style="margin-top:10px">
+      <button class="btn" onclick="selectFiltered(true)">Pilih semua</button>
+      <button class="btn" onclick="selectFiltered(false)">Kosongkan</button>
+      <button class="btn" onclick="refreshApps()">Muat ulang</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="hd"><div class="t">MODE PROSES</div><span class="tag" id="modeTag">PUTARAN 1 + 2</span></div>
+    <div class="grid2">
+      <button class="seg" data-m="1" onclick="setMode(1)">Putaran 1 saja</button>
+      <button class="seg" data-m="2" onclick="setMode(2)">Putaran 1 + 2</button>
+    </div>
+    <p class="m" id="modeNote" style="margin-top:8px"></p>
+  </div>
+
+  <div class="card">
+    <div class="hd"><div class="t">KECEPATAN</div><span class="tag" id="speedTag">NORMAL</span></div>
+    <div class="grid3">
+      <button class="seg" data-p="fast" onclick="preset('fast')">⚡ Cepat</button>
+      <button class="seg" data-p="normal" onclick="preset('normal')">Normal</button>
+      <button class="seg" data-p="slow" onclick="preset('slow')">Santai</button>
+    </div>
+    <div class="grid2">
+      <label class="lbl">CEK LAYAR TIAP (DETIK)<input id="poll" class="in" type="number" min="0.15" max="3" step="0.05" inputmode="decimal"></label>
+      <label class="lbl">JEDA ANTAR APLIKASI (DETIK)<input id="rest" class="in" type="number" min="0.5" max="600" step="0.1" inputmode="decimal"></label>
+      <label class="lbl">TUNGGU SETELAH LOADING (DETIK)<input id="hold" class="in" type="number" min="0" max="60" step="0.1" inputmode="decimal"></label>
+      <label class="lbl">TUNGGU SETELAH OKAY (DETIK)<input id="okay" class="in" type="number" min="0" max="60" step="0.1" inputmode="decimal"></label>
+    </div>
+    <details><summary>Pengaturan lanjutan</summary>
+      <div class="grid2">
+        <label class="lbl">KEMIRIPAN MIN. % (50–99)<input id="tol" class="in" type="number" min="50" max="99" inputmode="numeric"></label>
+        <label class="lbl">BATAS WAKTU (DETIK, 0 = TANPA BATAS)<input id="run" class="in" type="number" min="0" max="3600" inputmode="numeric"></label>
+        <label class="lbl">TITIK OKAY · X<input id="tx" class="in" type="number" min="0" inputmode="numeric"></label>
+        <label class="lbl">TITIK OKAY · Y<input id="ty" class="in" type="number" min="0" inputmode="numeric"></label>
+      </div>
+      <p class="m" style="margin-top:8px">X dan Y dibiarkan 0 = tombol Okay diketuk otomatis. Isi hanya kalau ketukan meleset.</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <div class="t" style="margin-bottom:8px">CARA KERJA</div>
+    <p class="m"><b style="color:var(--tx)">Putaran 1:</b> tiap aplikasi dibuka sampai layar loading terdeteksi, lalu ke Home dan lanjut ke aplikasi berikutnya.<br><b style="color:var(--tx)">Putaran 2:</b> ulang dari aplikasi pertama sampai layar Create Character muncul, tombol Okay diketuk otomatis, lalu ke Home. Aplikasi dibiarkan terbuka.<br>Kalau layar tidak muncul dalam batas waktu, aplikasi dibuka ulang (maks 3x) lalu dilewati. Butuh Android 11+.</p>
+    <button class="btn" style="margin-top:10px" onclick="accessSettings()">Buka pengaturan Accessibility</button>
+  </div>
+</section>
+
+<section id="shop" class="page">
+  <div class="card hero">
+    <img src="logo.png" alt="VALL STORE">
+    <h2>VALL STORE</h2>
+    <div class="slogan">Not Famous But Trusted</div>
+    <div class="m" style="margin-top:6px">Pembuat VALL AUTO APP · Mobile Legends automation</div>
+  </div>
+  <div class="card">
+    <div class="t">HUBUNGI & IKUTI KAMI</div>
+    <button class="link tk" onclick="openLink('https://www.tiktok.com/@_akun.spam')"><i>♪</i><span><b>TikTok</b><small>@_akun.spam</small></span></button>
+    <button class="link wa" onclick="openLink('https://wa.me/6285600756742')"><i>✆</i><span><b>WhatsApp Store</b><small>0856-0075-6742</small></span></button>
+    <div class="note">Versi 1.3.1<br>Lisensi: Lokal · Tidak memerlukan License Key<br>Project by VALL STORE</div>
+  </div>
+</section>
+<section id="logs" class="page"><div class="card"><div class="t" style="margin-bottom:8px">LOG AKTIVITAS</div><div id="log" class="log">Belum ada aktivitas.</div></div></section>
+<section id="settings" class="page"><div class="card"><div class="t">SETELAN</div><div class="note">License Key: Tidak diperlukan<br>Target: Aplikasi pilihan (banyak)<br>Accessibility: <span id="access2">-</span></div><button class="btn" style="margin-top:10px" onclick="accessSettings()">Pengaturan Accessibility</button></div></section>
+
+<nav class="nav" id="nav">
+  <button class="on" data-t="home">▣<br>Aplikasi</button><button data-t="shop">◇<br>Toko</button><button data-t="logs">≡<br>Log</button><button data-t="settings">⚙<br>Setelan</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='vall_settings_v20';
+const PRESETS={
+  fast:{poll:0.3,hold:0.1,okay:0.5,rest:1},
+  normal:{poll:0.5,hold:0.3,okay:1.5,rest:3},
+  slow:{poll:0.8,hold:1,okay:2.5,rest:5}
+};
+const NUM=['poll','hold','okay','rest','run','tol','tx','ty','px','py'];
+const DEF={poll:0.5,hold:0.3,okay:1.5,rest:3,run:90,tol:85,tx:0,ty:0,px:0,py:0};
+let appList=[],selected=new Set(),lastLog='',timer,mode=2;
+
+/* tab */
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));$(b.dataset.t).classList.add('on');
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');check()};
+
+/* pengaturan */
+function saveSettings(){
+  const o={sel:[...selected],mode:mode};NUM.forEach(k=>o[k]=$(k).value);
+  try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
+}
+function loadSettings(){
+  let s={};try{s=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  if(s.sel)selected=new Set(s.sel);
+  mode=s.mode===1?1:2;markMode();
+  NUM.forEach(k=>$(k).value=s[k]!==undefined?s[k]:DEF[k]);
+  markPreset();
+}
+function markPreset(){
+  let hit='';
+  for(const n in PRESETS){const p=PRESETS[n];
+    if(['poll','hold','okay','rest'].every(k=>Number($(k).value)===p[k]))hit=n}
+  document.querySelectorAll('.seg[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===hit));
+  $('speedTag').textContent=hit?({fast:'CEPAT',normal:'NORMAL',slow:'SANTAI'})[hit]:'KUSTOM';
+}
+function markMode(){
+  document.querySelectorAll('.seg[data-m]').forEach(b=>b.classList.toggle('on',Number(b.dataset.m)===mode));
+  $('modeTag').textContent=mode===1?'PUTARAN 1 SAJA':'PUTARAN 1 + 2';
+  $('modeNote').textContent=mode===1
+    ?'Tiap aplikasi dibuka sampai layar loading terdeteksi, lalu ke Home. Setelah semua aplikasi selesai, proses berhenti.'
+    :'Putaran 1 (loading) dilanjutkan putaran 2 (Create Character + ketuk Okay).';
+  $('okay').disabled=(mode===1);
+}
+function setMode(m){mode=m;markMode();saveSettings()}
+function preset(n){const p=PRESETS[n];for(const k in p)$(k).value=p[k];markPreset();saveSettings()}
+NUM.forEach(k=>$(k).addEventListener('change',()=>{markPreset();saveSettings()}));
+
+/* daftar aplikasi */
+const nat=(a,b)=>{try{return a.localeCompare(b,'id',{numeric:true,sensitivity:'base'})}catch(e){return a<b?-1:a>b?1:0}};
+function refreshApps(){
+  if(!window.VallAndroid){$('appList').innerHTML='<div class="it m">Fitur Android tidak tersedia</div>';return}
+  try{appList=JSON.parse(VallAndroid.getLaunchableApps()||'[]');
+    appList.sort((a,b)=>nat(a.name,b.name)||nat(a.package,b.package));renderApps()}
+  catch(e){$('appList').textContent='Gagal memuat aplikasi: '+(e&&e.message?e.message:e)}
+}
+function filtered(){
+  const q=$('filter').value.trim().toLowerCase();
+  return q?appList.filter(a=>a.name.toLowerCase().includes(q)||a.package.toLowerCase().includes(q)):appList;
+}
+function renderApps(){
+  const box=$('appList'),list=filtered();
+  if(!list.length){box.innerHTML='<div class="it m">Tidak ada aplikasi ditemukan</div>';updateCount();return}
+  const f=document.createDocumentFragment();
+  list.forEach(a=>{
+    const row=document.createElement('label');row.className='it';
+    const cb=document.createElement('input');cb.type='checkbox';cb.value=a.package;cb.checked=selected.has(a.package);
+    const d=document.createElement('div');
+    const n=document.createElement('b');n.textContent=a.name;
+    const p=document.createElement('small');p.textContent=a.package;
+    d.append(n,p);row.append(cb,d);f.appendChild(row);
+  });
+  box.innerHTML='';box.appendChild(f);updateCount();
+}
+$('appList').addEventListener('change',e=>{
+  const cb=e.target;if(cb.type!=='checkbox')return;
+  cb.checked?selected.add(cb.value):selected.delete(cb.value);updateCount();saveSettings();
+});
+$('filter').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(renderApps,150)});
+function selectFiltered(on){filtered().forEach(a=>on?selected.add(a.package):selected.delete(a.package));renderApps();saveSettings()}
+function updateCount(){$('selCount').textContent=selected.size+' DIPILIH'}
+function openLink(u){if(window.VallAndroid&&VallAndroid.openUrl)VallAndroid.openUrl(u);else window.open(u,'_blank')}
+function accessSettings(){VallAndroid.openAccessibilitySettings()}
+
+/* kontrol */
+function start(){
+  const pkgs=appList.filter(a=>selected.has(a.package)).map(a=>a.package);
+  if(!pkgs.length){alert('Pilih minimal satu aplikasi.');return}
+  const v=k=>Number($(k).value);
+  const run=v('run'),rest=v('rest'),hold=v('hold'),okay=v('okay'),poll=v('poll');
+  if(!Number.isFinite(poll)||poll<0.15||poll>3){alert('Cek layar tiap 0,15–3 detik.');return}
+  if(!Number.isFinite(rest)||rest<0.5||rest>600){alert('Jeda antar aplikasi 0,5–600 detik.');return}
+  if(!Number.isFinite(hold)||hold<0||hold>60){alert('Tunggu setelah loading 0–60 detik.');return}
+  if(!Number.isFinite(okay)||okay<0||okay>60){alert('Tunggu setelah Okay 0–60 detik.');return}
+  if(!Number.isFinite(run)||(run!==0&&(run<10||run>3600))){alert('Batas waktu 0 (tanpa batas) atau 10–3600 detik.');return}
+  saveSettings();
+  VallAndroid.startAuto(JSON.stringify({
+    packages:pkgs,timeout:run,gapMs:Math.round(rest*1000),pollMs:Math.round(poll*1000),
+    x:v('px')||0,y:v('py')||0,min:v('tol')||85,
+    mode:mode,holdMs:Math.round(hold*1000),okayMs:Math.round(okay*1000),tapX:v('tx')||0,tapY:v('ty')||0
+  }));
+  setTimeout(check,500);
+}
+function stop(){VallAndroid.stopAuto();setTimeout(check,300)}
+
+function check(){
+  if(!window.VallAndroid||document.hidden)return;
+  const ok=VallAndroid.isAccessibilityEnabled();
+  $('access').textContent=ok?'Accessibility terhubung':'Accessibility belum aktif — buka pengaturan di bawah';
+  $('access2').textContent=ok?'Aktif':'Belum aktif';
+  const st=VallAndroid.getStatus();
+  $('status').textContent=st;$('pill').classList.toggle('on',st!=='BERHENTI');
+  if($('logs').classList.contains('on')){const l=VallAndroid.getLog();if(l!==lastLog){lastLog=l;$('log').textContent=l}}
+}
+
+loadSettings();refreshApps();check();
+setInterval(check,1500);
+document.addEventListener('visibilitychange',check);
+</script></body></html>
